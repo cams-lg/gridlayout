@@ -1,0 +1,97 @@
+<!Doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grid layout</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: #9ba1c4;
+      padding: 50px;
+      margin: 0;
+      color: #222;
+    }
+    .container{
+      max-width: 768px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "a a"
+        "main e";
+    }
+
+    .a { grid-area: a; }
+    .main { grid-area: main; display: grid; gap: 16px;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto 1fr;
+            grid-template-areas:
+              "b b"
+              "c d";
+    }
+    .e { grid-area: e; }
+
+    .box {
+      background: #fff;
+      border: 2px solid #444;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 550;
+    }
+
+    .b { grid-area: b; min-height: 140px; }
+    .c { grid-area: c; min-height: 80px; }
+    .d { grid-area: d; min-height: 80px; }
+
+    .a { min-height: 70px; }
+
+    .e { min-height: 100%; }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "a"
+          "main"
+          "e";
+      }
+
+      .a {
+        justify-self: center;   
+        min-width: 100%;     
+      }
+
+      .main {
+        grid-template-columns: 1fr 1fr; 
+        grid-template-areas:
+          "b b"
+          "c d";
+      }
+
+      .b { min-height: 100px; }
+      .c, .d { min-height: 70px; }
+    }
+    
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="box a">A</header>
+
+    <div class="main">
+      <div class="box b">B</div>
+      <div class="box c">C</div>
+      <div class="box d">D</div>
+    </div>
+
+    <aside class="box e">E</aside>
+  </div>
+
+</body>
+</html>
